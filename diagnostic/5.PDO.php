@@ -1,5 +1,11 @@
 <?php
-$pdo = new PDO("mysql:host=localhost;dbname=velo_nador", "root", "");
+try {
+    $pdo = new PDO("mysql:host=localhost;dbname=velo_nador", "root", "");
+    $pdo->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
+}
+catch (PDOException $e) {
+    die("Erreur de connexion à la base de données.");
+}
 $sql = "SELECT modele, prix_jour FROM velos";
 $stmt = $pdo->query($sql);
 $velos = $stmt->fetchAll(PDO::FETCH_ASSOC);
